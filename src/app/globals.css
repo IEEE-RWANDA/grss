@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #212429;
+
+  /* GRSS web palette, extracted from grss-ieee.org's theme CSS:
+     deep blue #0C5297, dark navy #094075, light blue #6EB8E7,
+     signature red #DE1831, panel #E7EEF6, hairline #E1E6ED.
+     Green #008542 only marks live/upcoming events. */
+  --ieee-blue: #0c5297;
+  --ieee-dark: #094075;
+  --ink: #094075;
+  --accent: #0c5297;
+  --accent-bright: #6eb8e7;
+  --grss-red: #de1831;
+  --live-green: #008542;
+  --surface: #eef4fa;
+  --rule: #e1e6ed;
+  --body-gray: #495057;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ieee-blue: var(--ieee-blue);
+  --color-ieee-dark: var(--ieee-dark);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-grss-red: var(--grss-red);
+  --color-live-green: var(--live-green);
+  --color-surface: var(--surface);
+  --color-rule: var(--rule);
+  --color-body-gray: var(--body-gray);
+  --font-sans: var(--font-roboto);
+  --font-display: var(--font-roboto);
+  --font-mono: var(--font-roboto);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-roboto), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section heading device: GRSS red left border. */
+.bordered {
+  border-left: 6px solid var(--grss-red);
+  padding-left: 1.25rem;
+}
+
+/* Display text is Roboto here (per grss-ieee.org), so give it weight. */
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

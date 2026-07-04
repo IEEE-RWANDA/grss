@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { PageHero, Section, SectionHeading } from "@/components/Section";
+import Reveal from "@/components/Reveal";
+import { team } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Executive Team",
+  description:
+    "Meet the executive committee of the IEEE GRSS Rwanda Chapter.",
+};
+
+export default function TeamPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Team"
+        title="Executive committee"
+        subtitle="The volunteers who lead the chapter's activities."
+      />
+
+      <Section>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Leadership"
+            title="The people behind the chapter"
+            subtitle="Chapter officers are IEEE GRSS members serving Rwanda's geospatial and remote sensing community."
+          />
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((member, i) => (
+            <Reveal key={member.role} delay={i * 80}>
+              <div className="group overflow-hidden rounded-sm border border-rule bg-white transition duration-300 hover:border-accent-bright">
+                {member.photo ? (
+                  <div className="relative aspect-square overflow-hidden">
+                    <Image
+                      src={member.photo}
+                      alt={member.name}
+                      fill
+                      className="object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+                  </div>
+                ) : (
+                  <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-ieee-blue">
+                    <span className="relative font-display text-4xl font-bold text-white">
+                      {member.name
+                        .split(" ")
+                        .map((w) => w[0])
+                        .slice(0, 2)
+                        .join("")}
+                    </span>
+                  </div>
+                )}
+                <div className="p-5">
+                  <h3 className="font-display font-semibold tracking-tight text-ink">
+                    {member.name}
+                  </h3>
+                  <p className="mt-0.5 font-mono text-xs uppercase tracking-widest text-ieee-blue">
+                    {member.role}
+                  </p>
+                  <p className="mt-2 text-sm text-slate-500">
+                    {member.affiliation}
+                  </p>
+                  {member.linkedin && (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-block text-sm font-medium text-ieee-blue hover:underline"
+                    >
+                      LinkedIn →
+                    </a>
+                  )}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="border-t border-rule bg-surface">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-sm bg-ieee-dark px-8 py-14 text-center md:px-14">
+            <div className="relative">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
+                Want to volunteer?
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-white/85">
+                The chapter is run by volunteers. If you&apos;d like to help
+                organize events, mentor students, or contribute your
+                expertise, we&apos;d love to hear from you.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-8 inline-block rounded-sm bg-white px-6 py-3 font-display text-xl tracking-wide text-accent transition hover:bg-surface"
+              >
+                Contact us
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+    </>
+  );
+}
