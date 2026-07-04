@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Section, SectionHeading } from "@/components/Section";
+import { CornerTicks, Kicker, Section, SectionHeading } from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import { events } from "@/data/site";
 
@@ -49,6 +49,18 @@ const news = [
   },
 ];
 
+// Focus areas scrolled in the ticker band; the full list lives on /about.
+const tickerTopics = [
+  "Synthetic Aperture Radar (SAR)",
+  "Hyperspectral & Multispectral Imaging",
+  "AI & Machine Learning for EO",
+  "Land Cover & Agriculture Mapping",
+  "Disaster & Climate Monitoring",
+  "Lidar & Photogrammetry",
+  "GNSS & Positioning",
+  "UAV & Drone Remote Sensing",
+];
+
 function labelDate(iso: string) {
   const d = new Date(iso);
   return {
@@ -58,6 +70,33 @@ function labelDate(iso: string) {
   };
 }
 
+function Ticker() {
+  const row = (hidden: boolean) => (
+    <ul
+      className="flex shrink-0 items-center"
+      aria-hidden={hidden || undefined}
+    >
+      {tickerTopics.map((t) => (
+        <li
+          key={t}
+          className="flex items-center gap-8 whitespace-nowrap pr-8 font-mono text-xs uppercase tracking-[0.25em] text-white/80"
+        >
+          {t}
+          <span className="h-1.5 w-1.5 rotate-45 bg-grss-red" aria-hidden />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="overflow-hidden border-y border-white/10 bg-ieee-blue py-4">
+      <div className="marquee-track flex w-max">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const recent = [...events]
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -65,121 +104,148 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero banner, grss-ieee.org slider style */}
-      <div className="relative">
-        <div className="relative h-[420px] md:h-[520px]">
-          <Image
-            src="/images/satellite.jpg"
-            alt="Satellite orbiting above Earth"
-            fill
-            priority
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ieee-dark/90 via-ieee-dark/70 to-ieee-dark/30" />
-          <div className="absolute inset-0">
-            <div className="mx-auto flex h-full max-w-6xl flex-col justify-center px-4 md:px-6">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent-bright">
-                IEEE Geoscience &amp; Remote Sensing Society
-              </p>
-              <h1 className="max-w-3xl font-display text-6xl leading-none tracking-wide text-white md:text-8xl">
-                Rwanda Chapter
-              </h1>
-              <p className="mt-4 max-w-xl text-base text-white/85 md:text-lg">
-                Advancing remote sensing, earth observation, and geospatial
-                technology in Rwanda.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-6">
-                <a
-                  href="https://www.grss-ieee.org/membership/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-sm bg-accent-bright px-6 py-3 font-display text-xl tracking-wide text-ieee-dark transition hover:brightness-110"
-                >
-                  Become a member
-                </a>
-                <Link
-                  href="/events"
-                  className="group font-display text-xl tracking-wide text-white"
-                >
-                  Upcoming events{" "}
-                  <span className="inline-block text-accent-bright transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-              </div>
+      {/* Full-screen hero: satellite imagery, HUD ticks, bottom-anchored type */}
+      <div className="relative flex min-h-[88svh] flex-col bg-ieee-dark">
+        <Image
+          src="/images/satellite.jpg"
+          alt="Satellite orbiting above Earth"
+          fill
+          priority
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ieee-dark via-ieee-dark/55 to-ieee-dark/25" />
+        <CornerTicks />
+
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-10 pt-24 md:px-8 md:pb-14">
+          <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-accent-bright">
+            <span className="h-2 w-2 bg-grss-red" aria-hidden />
+            IEEE Geoscience &amp; Remote Sensing Society
+          </p>
+          <h1 className="mt-6 font-display text-6xl leading-[0.9] text-white sm:text-7xl md:text-[9rem]">
+            Rwanda
+            <br />
+            Chapter
+          </h1>
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
+            <p className="max-w-md text-base text-white/80 md:text-lg">
+              Advancing remote sensing, earth observation, and geospatial
+              technology in Rwanda.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="https://www.grss-ieee.org/membership/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-accent-bright px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-ieee-dark transition hover:brightness-110"
+              >
+                Become a member
+              </a>
+              <Link
+                href="/events"
+                className="group rounded-full border border-white/40 px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:border-white"
+              >
+                Upcoming events{" "}
+                <span className="inline-block text-accent-bright transition-transform group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
             </div>
+          </div>
+
+          {/* Mission-control meta strip */}
+          <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 md:grid-cols-4">
+            <p>Est. 2026</p>
+            <p>Kigali, Rwanda</p>
+            <p>1.9441° S / 30.0619° E</p>
+            <p className="md:text-right">IEEE Region 8</p>
           </div>
         </div>
       </div>
 
-      {/* The Society */}
+      {/* Focus-area ticker */}
+      <Ticker />
+
+      {/* The Society: heading rail + numbered editorial rows */}
       <Section>
-        <SectionHeading
-          title="The Society in Rwanda"
-          subtitle="A forming chapter under the newly established IEEE Rwanda Subsection, growing Rwanda's earth observation community from Kigali."
-        />
-        <div className="grid gap-6 md:grid-cols-3">
-          {quickLinks.map((q, i) => (
-            <Reveal key={q.href} delay={i * 80}>
-              <Link
-                href={q.href}
-                className="group flex h-full flex-col rounded-sm border border-rule bg-white p-7 transition-colors hover:border-accent-bright"
-              >
-                <h3 className="font-display text-2xl tracking-wide text-ink">
-                  {q.title}
-                </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-body-gray">
-                  {q.text}
-                </p>
-                <span className="mt-6 font-display text-lg tracking-wide text-accent">
-                  Read more{" "}
-                  <span className="inline-block transition-transform group-hover:translate-x-1">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <div>
+            <Kicker>The Chapter</Kicker>
+            <h2 className="mt-6 font-display text-4xl text-ink md:text-6xl">
+              The Society in Rwanda
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-body-gray md:text-lg">
+              A forming chapter under the newly established IEEE Rwanda
+              Subsection, growing Rwanda&apos;s earth observation community
+              from Kigali.
+            </p>
+          </div>
+          <div>
+            {quickLinks.map((q, i) => (
+              <Reveal key={q.href} delay={i * 80}>
+                <Link
+                  href={q.href}
+                  className="group flex items-start gap-6 border-t border-rule py-8 transition-colors last:border-b hover:bg-surface md:gap-10 md:px-4"
+                >
+                  <span className="font-mono text-xs tracking-[0.2em] text-grss-red">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1">
+                    <span className="block font-display text-2xl text-ink md:text-3xl">
+                      {q.title}
+                    </span>
+                    <span className="mt-2 block max-w-xl text-sm leading-relaxed text-body-gray">
+                      {q.text}
+                    </span>
+                  </span>
+                  <span
+                    className="mt-1 text-2xl text-accent transition-transform duration-300 group-hover:translate-x-2"
+                    aria-hidden
+                  >
                     →
                   </span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
 
-      {/* Upcoming events: navy band, grss-ieee.org event blocks */}
-      <div className="bg-ieee-dark py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="bordered font-display text-4xl tracking-wide text-white md:text-5xl">
-              Events
-            </h2>
+      {/* Events: giant-date cards on a light panel band */}
+      <div className="border-y border-rule bg-surface py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Kicker>Calendar</Kicker>
+              <h2 className="mt-6 font-display text-4xl text-ink md:text-6xl">
+                Events
+              </h2>
+            </div>
             <Link
               href="/events"
-              className="group font-display text-lg tracking-wide text-white/80 hover:text-white"
+              className="group rounded-full border border-ink/30 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink transition hover:border-ink"
             >
               View all{" "}
-              <span className="inline-block text-accent-bright transition-transform group-hover:translate-x-1">
+              <span className="inline-block text-grss-red transition-transform group-hover:translate-x-1">
                 →
               </span>
             </Link>
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {recent.map((event) => {
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {recent.map((event, i) => {
               const d = labelDate(event.date);
               return (
-                <div
-                  key={event.title}
-                  className="flex overflow-hidden rounded-sm bg-white"
-                >
-                  <div className="flex min-w-[5.75rem] flex-col items-center justify-center gap-1 bg-accent-bright px-3 text-ieee-dark">
-                    <span className="font-display text-4xl leading-none">
-                      {d.day}
-                    </span>
-                    <span className="text-xs font-bold uppercase tracking-wider">
-                      {d.month} {d.year}
-                    </span>
-                  </div>
-                  <div className="flex-1 p-6">
-                    <div className="flex flex-wrap items-center gap-3">
+                <Reveal key={event.title} delay={i * 80}>
+                  <div className="group relative h-full overflow-hidden rounded-2xl bg-white p-8 transition-shadow hover:shadow-lg md:p-10">
+                    <div className="flex items-start justify-between gap-6">
+                      <p className="font-display text-7xl leading-none text-ieee-blue md:text-8xl">
+                        {d.day}
+                        <span className="mt-2 block font-mono text-xs font-medium uppercase tracking-[0.25em] text-body-gray">
+                          {d.month} {d.year}
+                        </span>
+                      </p>
                       {!event.past ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-live-green">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-live-green/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-live-green">
                           <span className="relative flex h-1.5 w-1.5">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live-green opacity-60" />
                             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-live-green" />
@@ -187,101 +253,157 @@ export default function Home() {
                           Upcoming
                         </span>
                       ) : (
-                        <span className="text-xs font-bold uppercase tracking-wider text-body-gray">
+                        <span className="rounded-full border border-rule px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-body-gray">
                           Past event
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-2 font-display text-2xl leading-tight tracking-wide text-ink">
+                    <h3 className="mt-8 font-display text-2xl leading-tight text-ink md:text-3xl">
                       {event.title}
                     </h3>
-                    <p className="mt-2 flex items-center gap-2 text-sm text-body-gray">
-                      <svg className="h-4 w-4 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
+                    <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-body-gray">
                       {event.location}
                     </p>
                     <Link
                       href="/events"
-                      className="mt-4 inline-block font-display text-lg tracking-wide text-accent hover:text-ink"
+                      className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.15em] text-accent hover:text-ink"
                     >
-                      View event →
+                      View event
+                      <span
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden
+                      >
+                        →
+                      </span>
                     </Link>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </div>
 
-      {/* News / highlights, grss-ieee.org post blocks */}
+      {/* Highlights: asymmetric bento — one tall feature + two stacked */}
       <Section>
-        <SectionHeading title="Chapter Highlights" />
-        <div className="grid gap-6 md:grid-cols-3">
-          {news.map((n, i) => (
-            <Reveal key={n.title} delay={i * 80}>
-              <article className="flex h-full flex-col overflow-hidden rounded-sm border border-rule bg-white">
-                <div className="relative h-48">
-                  <Image
-                    src={n.src}
-                    alt={n.alt}
-                    fill
-                    className="object-cover"
-                  />
-                  <span className="absolute left-0 top-4 bg-accent-bright px-3 py-1 text-xs font-bold uppercase tracking-wider text-ieee-dark">
-                    {n.tag}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-2xl leading-tight tracking-wide text-ink">
-                    {n.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-body-gray">
-                    {n.text}
-                  </p>
-                  <Link
-                    href={n.href}
-                    className="mt-5 font-display text-lg tracking-wide text-accent hover:text-ink"
+        <SectionHeading eyebrow="Highlights" title="Chapter Highlights" />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Reveal className="h-full">
+            <Link
+              href={news[0].href}
+              className="group relative flex h-full min-h-[26rem] flex-col justify-end overflow-hidden rounded-2xl lg:min-h-[34rem]"
+            >
+              <Image
+                src={news[0].src}
+                alt={news[0].alt}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ieee-dark/95 via-ieee-dark/40 to-transparent" />
+              <div className="relative p-8 md:p-10">
+                <span className="rounded-full bg-accent-bright px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-ieee-dark">
+                  {news[0].tag}
+                </span>
+                <h3 className="mt-5 max-w-md font-display text-3xl leading-tight text-white md:text-4xl">
+                  {news[0].title}
+                </h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
+                  {news[0].text}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.15em] text-accent-bright">
+                  Read more
+                  <span
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden
                   >
-                    Read more →
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                    →
+                  </span>
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+
+          <div className="grid gap-6">
+            {news.slice(1).map((n, i) => (
+              <Reveal key={n.title} delay={(i + 1) * 80} className="h-full">
+                <Link
+                  href={n.href}
+                  className="group grid h-full overflow-hidden rounded-2xl border border-rule bg-white sm:grid-cols-[minmax(10rem,14rem)_1fr]"
+                >
+                  <div className="relative min-h-44">
+                    <Image
+                      src={n.src}
+                      alt={n.alt}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-col p-7 md:p-8">
+                    <span className="self-start rounded-full bg-surface px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-ieee-blue">
+                      {n.tag}
+                    </span>
+                    <h3 className="mt-4 font-display text-xl leading-tight text-ink md:text-2xl">
+                      {n.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-body-gray">
+                      {n.text}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.15em] text-accent">
+                      Read more
+                      <span
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden
+                      >
+                        →
+                      </span>
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
 
-      {/* CTA strip */}
-      <div className="border-t border-rule bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-12 md:px-6">
-          <div>
-            <h2 className="bordered font-display text-3xl tracking-wide text-ink md:text-4xl">
-              Join the chapter
-            </h2>
-            <p className="mt-3 max-w-xl text-sm text-body-gray md:text-base">
-              Join the global community of remote sensing and earth
-              observation professionals and help build its home in Rwanda.
-            </p>
+      {/* CTA: navy panel with earth-at-night backdrop */}
+      <Section className="pt-0">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-ieee-dark px-8 py-16 md:px-16 md:py-24">
+            <Image
+              src="/images/earth-night.jpg"
+              alt=""
+              fill
+              className="object-cover opacity-30"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-ieee-dark via-ieee-dark/70 to-transparent" />
+            <CornerTicks />
+            <div className="relative max-w-2xl">
+              <Kicker dark>Membership</Kicker>
+              <h2 className="mt-6 font-display text-4xl text-white md:text-6xl">
+                Join the chapter
+              </h2>
+              <p className="mt-5 max-w-xl text-base text-white/75 md:text-lg">
+                Join the global community of remote sensing and earth
+                observation professionals and help build its home in Rwanda.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link
+                  href="/membership"
+                  className="rounded-full bg-accent-bright px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-ieee-dark transition hover:brightness-110"
+                >
+                  Membership
+                </Link>
+                <Link
+                  href="/contact"
+                  className="rounded-full border border-white/40 px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:border-white"
+                >
+                  Contact us
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/membership"
-              className="rounded-sm bg-accent px-6 py-3 font-display text-xl tracking-wide text-white transition hover:brightness-110"
-            >
-              Membership
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-sm border border-ink px-6 py-3 font-display text-xl tracking-wide text-ink transition hover:bg-ink hover:text-white"
-            >
-              Contact us
-            </Link>
-          </div>
-        </div>
-      </div>
+        </Reveal>
+      </Section>
     </>
   );
 }

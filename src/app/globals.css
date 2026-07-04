@@ -35,7 +35,7 @@
   --color-body-gray: var(--body-gray);
   --font-sans: var(--font-roboto);
   --font-display: var(--font-roboto);
-  --font-mono: var(--font-roboto);
+  --font-mono: var(--font-roboto-mono);
 }
 
 body {
@@ -48,20 +48,32 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Section heading device: GRSS red left border. */
-.bordered {
-  border-left: 6px solid var(--grss-red);
-  padding-left: 1.25rem;
+/* Display headings: tight, heavy Roboto. */
+.font-display {
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
-/* Display text is Roboto here (per grss-ieee.org), so give it weight. */
-.font-display {
-  font-weight: 700;
-  letter-spacing: -0.01em;
+/* Scrolling ticker. The track holds two copies of its content and
+   translates by exactly one copy's width for a seamless loop. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 36s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
   }
 }

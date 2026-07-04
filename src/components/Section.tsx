@@ -10,13 +10,15 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`py-16 md:py-20 ${className}`}>
-      <div className="mx-auto max-w-6xl px-4 md:px-6">{children}</div>
+    <section id={id} className={`py-20 md:py-28 ${className}`}>
+      <div className="mx-auto max-w-7xl px-5 md:px-8">{children}</div>
     </section>
   );
 }
 
-export function Eyebrow({
+/* Micro-label device used everywhere: red square, mono uppercase label,
+   hairline rule running to the edge of the column. */
+export function Kicker({
   children,
   dark = false,
 }: {
@@ -25,16 +27,20 @@ export function Eyebrow({
 }) {
   return (
     <p
-      className={`mb-3 text-xs font-semibold uppercase tracking-[0.2em] ${
-        dark ? "text-white/70" : "text-body-gray"
+      className={`flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.3em] ${
+        dark ? "text-white/60" : "text-body-gray"
       }`}
     >
-      {children}
+      <span className="h-2 w-2 shrink-0 bg-grss-red" aria-hidden />
+      <span className="shrink-0">{children}</span>
+      <span
+        className={`h-px flex-1 ${dark ? "bg-white/15" : "bg-rule"}`}
+        aria-hidden
+      />
     </p>
   );
 }
 
-// mtt.org's signature heading: Bebas Neue with a 6px bright-blue left border.
 export function SectionHeading({
   eyebrow,
   title,
@@ -47,10 +53,10 @@ export function SectionHeading({
   dark?: boolean;
 }) {
   return (
-    <div className="mb-10">
-      {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
+    <div className="mb-12 md:mb-16">
+      {eyebrow && <Kicker dark={dark}>{eyebrow}</Kicker>}
       <h2
-        className={`bordered font-display text-4xl tracking-wide md:text-5xl ${
+        className={`mt-6 font-display text-4xl md:text-6xl ${
           dark ? "text-white" : "text-ink"
         }`}
       >
@@ -58,8 +64,8 @@ export function SectionHeading({
       </h2>
       {subtitle && (
         <p
-          className={`mt-4 max-w-2xl text-base ${
-            dark ? "text-white/80" : "text-body-gray"
+          className={`mt-5 max-w-2xl text-base leading-relaxed md:text-lg ${
+            dark ? "text-white/75" : "text-body-gray"
           }`}
         >
           {subtitle}
@@ -69,7 +75,20 @@ export function SectionHeading({
   );
 }
 
-// Page header in mtt.org's style: light gray band, breadcrumb, Bebas title.
+/* HUD-style corner tick marks for dark panels and heroes. */
+export function CornerTicks({ className = "" }: { className?: string }) {
+  const tick = "absolute h-4 w-4 border-white/30";
+  return (
+    <div className={`pointer-events-none absolute inset-5 ${className}`} aria-hidden>
+      <span className={`${tick} left-0 top-0 border-l border-t`} />
+      <span className={`${tick} right-0 top-0 border-r border-t`} />
+      <span className={`${tick} bottom-0 left-0 border-b border-l`} />
+      <span className={`${tick} bottom-0 right-0 border-b border-r`} />
+    </div>
+  );
+}
+
+/* Inner-page header: full-bleed navy, mono breadcrumb, oversized title. */
 export function PageHero({
   eyebrow,
   title,
@@ -80,18 +99,20 @@ export function PageHero({
   subtitle?: string;
 }) {
   return (
-    <div className="border-b border-rule bg-surface">
-      <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-14 md:pt-16">
+    <div className="relative overflow-hidden bg-ieee-dark text-white">
+      <CornerTicks />
+      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-24 md:px-8 md:pb-24 md:pt-32">
         {eyebrow && (
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-body-gray">
+          <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-white/60">
+            <span className="h-2 w-2 bg-grss-red" aria-hidden />
             Home <span className="text-accent-bright">/</span> {eyebrow}
           </p>
         )}
-        <h1 className="bordered font-display text-5xl tracking-wide text-ink md:text-6xl">
+        <h1 className="mt-8 max-w-4xl font-display text-5xl leading-[0.95] md:text-8xl">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-4 max-w-2xl text-base text-body-gray md:text-lg">
+          <p className="mt-6 max-w-2xl text-base text-white/75 md:text-lg">
             {subtitle}
           </p>
         )}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, Section, SectionHeading } from "@/components/Section";
+import { Kicker, PageHero, Section } from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import { events, type EventItem } from "@/data/site";
 
@@ -9,29 +9,31 @@ export const metadata: Metadata = {
     "Upcoming and past events of the IEEE GRSS Rwanda Chapter: workshops, technical talks, and networking.",
 };
 
-function EventRow({ event, first }: { event: EventItem; first: boolean }) {
+/* Timeline entry: mono date rail on the left, node dot, content right. */
+function EventRow({ event }: { event: EventItem }) {
   const d = new Date(event.date);
   return (
-    <div
-      className={`group flex flex-col gap-5 p-6 transition-colors hover:bg-slate-50 sm:flex-row md:p-8 ${
-        first ? "" : "border-t border-rule"
-      }`}
-    >
-      <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-sm bg-accent-bright text-ieee-dark">
-        <span className="font-display text-2xl font-bold leading-none">
-          {d.getDate()}
-        </span>
-        <span className="mt-1 text-[10px] font-bold uppercase tracking-widest text-ieee-dark/80">
+    <div className="group relative grid gap-4 pb-14 pl-8 sm:grid-cols-[8rem_1fr] sm:gap-10 sm:pl-12 md:grid-cols-[11rem_1fr]">
+      {/* node on the timeline rail */}
+      <span
+        className="absolute left-0 top-2.5 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-grss-red bg-white"
+        aria-hidden
+      />
+      <div>
+        <p className="font-display text-5xl leading-none text-ieee-blue md:text-6xl">
+          {String(d.getDate()).padStart(2, "0")}
+        </p>
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-body-gray">
           {d.toLocaleDateString("en-GB", { month: "short" })} {d.getFullYear()}
-        </span>
+        </p>
       </div>
-      <div className="flex-1">
+      <div>
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+          <h3 className="font-display text-2xl leading-tight text-ink md:text-3xl">
             {event.title}
           </h3>
           {!event.past && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-live-green/10 px-2.5 py-0.5 text-xs font-semibold text-live-green">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-live-green/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-live-green">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-live-green opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-live-green" />
@@ -40,10 +42,10 @@ function EventRow({ event, first }: { event: EventItem; first: boolean }) {
             </span>
           )}
         </div>
-        <p className="mt-1 font-mono text-xs uppercase tracking-widest text-slate-400">
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-body-gray">
           {event.location}
         </p>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-body-gray">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-body-gray">
           {event.description}
         </p>
         {event.registrationUrl && (
@@ -51,12 +53,24 @@ function EventRow({ event, first }: { event: EventItem; first: boolean }) {
             href={event.registrationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-block rounded-sm bg-accent px-4 py-2 font-display text-lg tracking-wide text-white transition hover:brightness-110"
+            className="mt-6 inline-block rounded-full bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:brightness-110"
           >
             Register →
           </a>
         )}
       </div>
+    </div>
+  );
+}
+
+function Timeline({ items }: { items: EventItem[] }) {
+  return (
+    <div className="relative border-l border-rule">
+      {items.map((event) => (
+        <Reveal key={event.title}>
+          <EventRow event={event} />
+        </Reveal>
+      ))}
     </div>
   );
 }
@@ -78,45 +92,53 @@ export default function EventsPage() {
       />
 
       <Section>
-        <Reveal>
-          <SectionHeading eyebrow="Calendar" title="Upcoming" />
-        </Reveal>
-        {upcoming.length > 0 ? (
-          <div className="overflow-hidden rounded-sm border border-rule bg-white">
-            {upcoming.map((event, i) => (
-              <EventRow key={event.title} event={event} first={i === 0} />
-            ))}
+        <div className="grid gap-10 lg:grid-cols-[1fr_2.4fr] lg:gap-24">
+          <div>
+            <div className="lg:sticky lg:top-36">
+              <Kicker>Calendar</Kicker>
+              <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
+                Upcoming
+              </h2>
+            </div>
           </div>
-        ) : (
-          <div className="rounded-sm border border-dashed border-rule bg-surface p-10 text-center">
-            <p className="font-display font-semibold text-ink">
-              No upcoming events scheduled yet
-            </p>
-            <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
-              New events will be announced here and through the{" "}
-              <a
-                href="https://www.grss-ieee.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-ieee-blue hover:underline"
-              >
-                IEEE GRSS
-              </a>{" "}
-              community. Check back soon.
-            </p>
+          <div>
+            {upcoming.length > 0 ? (
+              <Timeline items={upcoming} />
+            ) : (
+              <div className="rounded-2xl border border-dashed border-rule bg-surface p-12 text-center">
+                <p className="font-display text-xl text-ink">
+                  No upcoming events scheduled yet
+                </p>
+                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-body-gray">
+                  New events will be announced here and through the{" "}
+                  <a
+                    href="https://www.grss-ieee.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-ieee-blue hover:underline"
+                  >
+                    IEEE GRSS
+                  </a>{" "}
+                  community. Check back soon.
+                </p>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </Section>
 
       {past.length > 0 && (
         <Section className="border-t border-rule bg-surface">
-          <Reveal>
-            <SectionHeading eyebrow="Archive" title="Past events" />
-          </Reveal>
-          <div className="overflow-hidden rounded-sm border border-rule bg-white">
-            {past.map((event, i) => (
-              <EventRow key={event.title} event={event} first={i === 0} />
-            ))}
+          <div className="grid gap-10 lg:grid-cols-[1fr_2.4fr] lg:gap-24">
+            <div>
+              <div className="lg:sticky lg:top-36">
+                <Kicker>Archive</Kicker>
+                <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
+                  Past events
+                </h2>
+              </div>
+            </div>
+            <Timeline items={past} />
           </div>
         </Section>
       )}

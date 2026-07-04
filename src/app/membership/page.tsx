@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero, Section, SectionHeading } from "@/components/Section";
+import { Kicker, PageHero, Section, SectionHeading } from "@/components/Section";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -62,96 +62,130 @@ export default function MembershipPage() {
         subtitle="A global community of remote sensing professionals, and its home in Rwanda."
       />
 
+      {/* Benefits: bento — first tile navy and double-wide */}
       <Section>
-        <Reveal>
-          <SectionHeading
-            eyebrow="Why join"
-            title="Membership benefits"
-            subtitle="IEEE GRSS membership is an investment in your technical career."
-          />
-        </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <SectionHeading
+          eyebrow="Why join"
+          title="Membership benefits"
+          subtitle="IEEE GRSS membership is an investment in your technical career."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((b, i) => (
-            <Reveal key={b.title} delay={i * 80}>
-              <div className="group h-full rounded-sm border border-rule bg-surface p-7 transition duration-300 hover:border-accent-bright">
-                <span className="font-mono text-xs text-slate-400">
+            <Reveal
+              key={b.title}
+              delay={i * 80}
+              className={i === 0 ? "sm:col-span-2" : ""}
+            >
+              <div
+                className={`group flex h-full flex-col justify-between rounded-2xl p-8 transition duration-300 md:p-10 ${
+                  i === 0
+                    ? "min-h-64 bg-ieee-dark text-white"
+                    : "border border-rule bg-surface hover:border-accent-bright"
+                }`}
+              >
+                <span
+                  className={`font-mono text-xs tracking-[0.2em] ${
+                    i === 0 ? "text-accent-bright" : "text-grss-red"
+                  }`}
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-ink">
-                  {b.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-body-gray">
-                  {b.description}
-                </p>
+                <div className="mt-10">
+                  <h3
+                    className={`font-display leading-tight ${
+                      i === 0
+                        ? "text-3xl md:text-4xl"
+                        : "text-xl text-ink md:text-2xl"
+                    }`}
+                  >
+                    {b.title}
+                  </h3>
+                  <p
+                    className={`mt-3 text-sm leading-relaxed ${
+                      i === 0 ? "max-w-lg text-white/75" : "text-body-gray"
+                    }`}
+                  >
+                    {b.description}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      <Section className="border-t border-rule bg-surface">
-        <Reveal>
-          <SectionHeading
-            eyebrow="How to join"
-            title="Three simple steps"
-          />
-        </Reveal>
-        <div className="grid gap-px overflow-hidden rounded-sm border border-rule bg-rule md:grid-cols-3">
-          {steps.map((s) => (
-            <div key={s.step} className="bg-white p-8">
-              <span className="font-mono text-sm text-ieee-blue">
-                {s.step}
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-ink">
-                {s.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-body-gray">
-                {s.description}
-              </p>
-            </div>
-          ))}
+      {/* Steps: horizontal stepper over a connecting rule */}
+      <div className="border-y border-rule bg-surface py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <SectionHeading eyebrow="How to join" title="Three simple steps" />
+          <div className="relative grid gap-12 md:grid-cols-3 md:gap-10">
+            {/* connecting line, desktop only */}
+            <span
+              className="absolute left-0 right-0 top-7 hidden h-px bg-rule md:block"
+              aria-hidden
+            />
+            {steps.map((s, i) => (
+              <Reveal key={s.step} delay={i * 100}>
+                <div className="relative">
+                  <span className="relative inline-flex h-14 w-14 items-center justify-center rounded-full border border-ieee-blue bg-white font-mono text-sm font-bold text-ieee-blue">
+                    {s.step}
+                  </span>
+                  <h3 className="mt-6 font-display text-2xl text-ink md:text-3xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 max-w-xs text-sm leading-relaxed text-body-gray">
+                    {s.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-14 flex flex-wrap gap-4">
+            <a
+              href="https://www.ieee.org/membership/join"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-accent px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-white transition hover:brightness-110"
+            >
+              Join IEEE →
+            </a>
+            <a
+              href="https://www.grss-ieee.org/membership/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-ink/30 px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink transition hover:border-ink"
+            >
+              IEEE GRSS membership
+            </a>
+          </div>
         </div>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <a
-            href="https://www.ieee.org/membership/join"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-sm bg-accent px-6 py-3 font-display text-xl tracking-wide text-white transition hover:brightness-110"
-          >
-            Join IEEE →
-          </a>
-          <a
-            href="https://www.grss-ieee.org/membership/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-sm border border-ink px-6 py-3 font-display text-xl tracking-wide text-ink transition hover:bg-ink hover:text-white"
-          >
-            IEEE GRSS membership
-          </a>
-        </div>
-      </Section>
+      </div>
 
+      {/* Students: split image panel */}
       <Section>
         <Reveal>
-          <div className="overflow-hidden rounded-sm border border-rule bg-surface md:grid md:grid-cols-[1fr_18rem]">
-            <div className="border-l-4 border-accent p-8">
-              <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
-                Students: ask about student membership
-              </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body-gray">
-                IEEE student membership is significantly discounted, and GRSS
-                offers additional student resources, competitions like the
-                GRSS data fusion contest, and travel grants. If you&apos;re at a Rwandan university, get in touch. We
-                can help you and your student branch get started.
-              </p>
-            </div>
-            <div className="relative hidden md:block">
+          <div className="grid overflow-hidden rounded-3xl bg-ieee-dark text-white md:grid-cols-2">
+            <div className="relative min-h-64 md:min-h-full">
               <Image
                 src="/images/students.jpg"
                 alt="Students working together at a computer"
                 fill
                 className="object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ieee-dark/40" />
+            </div>
+            <div className="p-8 md:p-14">
+              <Kicker dark>Students</Kicker>
+              <h3 className="mt-6 font-display text-3xl leading-tight md:text-4xl">
+                Students: ask about student membership
+              </h3>
+              <p className="mt-5 text-sm leading-relaxed text-white/75 md:text-base">
+                IEEE student membership is significantly discounted, and GRSS
+                offers additional student resources, competitions like the
+                GRSS data fusion contest, and travel grants. If you&apos;re at
+                a Rwandan university, get in touch. We can help you and your
+                student branch get started.
+              </p>
             </div>
           </div>
         </Reveal>

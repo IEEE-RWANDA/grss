@@ -36,16 +36,16 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-ieee-dark text-white">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:grid-cols-2 lg:grid-cols-4 md:px-6">
+    <footer className="mt-auto overflow-hidden bg-ieee-dark text-white">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/grss-logo.png"
             alt="IEEE Geoscience &amp; Remote Sensing Society"
-            className="mb-4 h-16 w-auto rounded bg-white p-1.5"
+            className="mb-5 h-14 w-auto rounded-sm bg-white p-1.5"
           />
-          <p className="text-sm leading-relaxed text-white/70">
+          <p className="max-w-xs text-sm leading-relaxed text-white/60">
             Advancing remote sensing, earth observation, and geospatial
             technology in Rwanda, under the IEEE Rwanda Subsection.
           </p>
@@ -53,20 +53,19 @@ export default function Footer() {
             href="https://www.grss-ieee.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-accent-bright"
+            className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-accent-bright"
           >
-            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
-              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z" />
-            </svg>
             Visit grss-ieee.org
+            <span aria-hidden>→</span>
           </a>
         </div>
 
         <div>
-          <h3 className="mb-4 font-display text-xl tracking-wide text-white">
+          <h3 className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-white/45">
+            <span className="h-1.5 w-1.5 bg-grss-red" aria-hidden />
             Chapter
           </h3>
-          <ul className="space-y-2.5 text-sm text-white/70">
+          <ul className="space-y-3 text-sm text-white/70">
             {chapterLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="transition-colors hover:text-accent-bright">
@@ -78,10 +77,11 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-display text-xl tracking-wide text-white">
+          <h3 className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-white/45">
+            <span className="h-1.5 w-1.5 bg-grss-red" aria-hidden />
             IEEE Resources
           </h3>
-          <ul className="space-y-2.5 text-sm text-white/70">
+          <ul className="space-y-3 text-sm text-white/70">
             {ieeeLinks.map((l) => (
               <li key={l.href}>
                 <a
@@ -98,10 +98,11 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 font-display text-xl tracking-wide text-white">
+          <h3 className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-white/45">
+            <span className="h-1.5 w-1.5 bg-grss-red" aria-hidden />
             Get in Touch
           </h3>
-          <ul className="space-y-2.5 text-sm text-white/70">
+          <ul className="space-y-3 text-sm text-white/70">
             <li>Carnegie Mellon University Africa</li>
             <li>Kigali, Rwanda</li>
             <li>
@@ -116,23 +117,23 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/15">
-        <div className="mx-auto max-w-6xl px-4 py-5 md:px-6">
-          <ul className="mb-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-white/60 sm:justify-start">
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 md:px-8 lg:flex-row lg:items-center lg:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1">
             {legalLinks.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
+                  className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/45 transition-colors hover:text-white"
                 >
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="flex flex-col items-center justify-between gap-2 text-xs text-white/60 sm:flex-row">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white/45">
             <p>
               © {new Date().getFullYear()} IEEE GRSS Rwanda Chapter. All
               rights reserved.
