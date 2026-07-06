@@ -237,6 +237,17 @@ export default function Home() {
               return (
                 <Reveal key={event.title} delay={i * 80}>
                   <div className="group relative h-full overflow-hidden rounded-2xl bg-white p-8 transition-shadow hover:shadow-lg md:p-10">
+                    {event.image && (
+                      <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-xl">
+                        <Image
+                          src={event.image}
+                          alt={event.title}
+                          fill
+                          sizes="(min-width: 768px) 50vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
                     <div className="flex items-start justify-between gap-6">
                       <p className="font-display text-7xl leading-none text-ieee-blue md:text-8xl">
                         {d.day}

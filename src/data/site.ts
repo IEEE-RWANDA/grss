@@ -9,6 +9,7 @@ export type EventItem = {
   date: string; // ISO date, e.g. "2026-08-15"
   location: string;
   description: string;
+  image?: string; // optional path under /public, e.g. "/events/workshop.jpg"
   registrationUrl?: string;
   past?: boolean;
 };

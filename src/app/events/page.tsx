@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Kicker, PageHero, Section } from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import { events, type EventItem } from "@/data/site";
@@ -48,6 +49,17 @@ function EventRow({ event }: { event: EventItem }) {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-body-gray">
           {event.description}
         </p>
+        {event.image && (
+          <div className="relative mt-6 aspect-video w-full max-w-3xl overflow-hidden rounded-xl">
+            <Image
+              src={event.image}
+              alt={event.title}
+              fill
+              sizes="(min-width: 768px) 60vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
         {event.registrationUrl && (
           <a
             href={event.registrationUrl}
