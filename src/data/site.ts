@@ -1,3 +1,5 @@
+import eventsData from "./events.json";
+import teamData from "./team.json";
 // Central content file for the IEEE GRSS Rwanda Chapter website.
 // Chapter members: update events, team, and contact info here — no need to
 // touch the page components.
@@ -33,38 +35,8 @@ export const site = {
   },
 };
 
-export const events: EventItem[] = [
-  {
-    title: "IEEE Rwanda Subsection Launch & Societies Engagement Forum",
-    date: "2026-07-17",
-    location: "Kigali, Rwanda",
-    description:
-      "Official launch of the IEEE Rwanda Subsection, the first IEEE geographic unit in Rwanda, supported by IEEE Smart Cities, the IEEE Africa Council, and IEEE Region 8, with engagement sessions for IEEE societies including GRSS.",
-  },
-  // TODO: add GRSS chapter events as they are scheduled.
-];
+export const events: EventItem[] = eventsData as EventItem[];
 
 // TODO: replace with the actual executive committee once the chapter is
 // formally established and officers are confirmed.
-export const team: TeamMember[] = [
-  {
-    name: "Chapter Chair",
-    role: "Chair",
-    affiliation: "To be announced",
-  },
-  {
-    name: "Vice Chair",
-    role: "Vice Chair",
-    affiliation: "To be announced",
-  },
-  {
-    name: "Secretary",
-    role: "Secretary",
-    affiliation: "To be announced",
-  },
-  {
-    name: "Treasurer",
-    role: "Treasurer",
-    affiliation: "To be announced",
-  },
-];
+export const team: TeamMember[] = teamData as TeamMember[];
