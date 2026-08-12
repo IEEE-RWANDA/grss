@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Membership",
   description:
-    "Why and how to join the IEEE Geoscience and Remote Sensing Society and the Rwanda Chapter.",
+    "Why and how to join IEEE GRSS and connect with its student community in Rwanda.",
 };
 
 const benefits = [
@@ -23,7 +23,7 @@ const benefits = [
   {
     title: "Local community",
     description:
-      "Chapter events in Rwanda: technical talks, workshops, and networking with industry and academia.",
+      "Student-led activities in Rwanda: technical talks, workshops, and networking with industry and academia.",
   },
   {
     title: "Career development",
@@ -49,7 +49,7 @@ const steps = [
     step: "03",
     title: "Connect locally",
     description:
-      "You're automatically part of the Rwanda Chapter based on your location. Reach out and come to an event.",
+      "Connect with IEEE GRSS Rwanda through a participating IEEE Student Branch, then reach out and join an activity.",
   },
 ];
 

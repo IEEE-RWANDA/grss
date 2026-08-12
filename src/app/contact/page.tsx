@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with the IEEE GRSS Rwanda Chapter.",
+  description: "Get in touch with IEEE GRSS Rwanda.",
 };
 
 export default function ContactPage() {
@@ -79,7 +79,7 @@ export default function ContactPage() {
             <div className="lg:sticky lg:top-36">
               <Kicker>Partnerships</Kicker>
               <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
-                Work with the chapter
+                Work with the community
               </h2>
             </div>
           </div>

@@ -8,7 +8,7 @@ import { team } from "@/data/site";
 export const metadata: Metadata = {
   title: "Executive Team",
   description:
-    "Meet the executive committee of the IEEE GRSS Rwanda Chapter.",
+    "Meet the student leadership team of IEEE GRSS Rwanda.",
 };
 
 export default function TeamPage() {
@@ -16,8 +16,8 @@ export default function TeamPage() {
     <>
       <PageHero
         eyebrow="Team"
-        title="Executive committee"
-        subtitle="The volunteers who lead the chapter's activities."
+        title="Student leadership"
+        subtitle="The volunteers who lead our activities."
       />
 
       {/* Roster: editorial index rows, not cards */}
@@ -27,11 +27,11 @@ export default function TeamPage() {
             <div className="lg:sticky lg:top-36">
               <Kicker>Leadership</Kicker>
               <h2 className="mt-6 font-display text-4xl text-ink md:text-5xl">
-                The people behind the chapter
+                The people behind the community
               </h2>
               <p className="mt-5 text-base leading-relaxed text-body-gray">
-                Chapter officers are IEEE GRSS members serving Rwanda&apos;s
-                geospatial and remote sensing community.
+                Our student leaders and volunteers serve Rwanda&apos;s geospatial
+                and remote sensing community.
               </p>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function TeamPage() {
                   Want to volunteer?
                 </h2>
                 <p className="mt-5 max-w-xl text-base text-white/75 md:text-lg">
-                  The chapter is run by volunteers. If you&apos;d like to help
+                  Our community is run by volunteers. If you&apos;d like to help
                   organize events, mentor students, or contribute your
                   expertise, we&apos;d love to hear from you.
                 </p>

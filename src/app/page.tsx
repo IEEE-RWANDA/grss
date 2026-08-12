@@ -7,7 +7,7 @@ import { events } from "@/data/site";
 const quickLinks = [
   {
     href: "/about",
-    title: "About the Chapter",
+    title: "About the Community",
     text: "Who we are, our mission, and our place under the IEEE Rwanda Subsection.",
   },
   {
@@ -17,8 +17,8 @@ const quickLinks = [
   },
   {
     href: "/team",
-    title: "Executive Team",
-    text: "The volunteers who lead the chapter's technical and student activities.",
+    title: "Student Leadership",
+    text: "The volunteers who lead our technical and student activities.",
   },
 ];
 
@@ -43,8 +43,8 @@ const news = [
     src: "/images/kigali.jpg",
     alt: "Kigali city skyline at sunset",
     tag: "Community",
-    title: "A chapter based in Kigali, connected worldwide",
-    text: "Hosted in Kigali and linked to GRSS chapters around the globe.",
+    title: "A student community in Kigali, connected worldwide",
+    text: "Based in Kigali and linked to the global GRSS community.",
     href: "/contact",
   },
 ];
@@ -124,7 +124,7 @@ export default function Home() {
           <h1 className="mt-6 font-display text-6xl leading-[0.9] text-white sm:text-7xl md:text-[9rem]">
             Rwanda
             <br />
-            Chapter
+            Community
           </h1>
           <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
             <p className="max-w-md text-base text-white/80 md:text-lg">
@@ -169,14 +169,13 @@ export default function Home() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div>
-            <Kicker>The Chapter</Kicker>
+            <Kicker>The Community</Kicker>
             <h2 className="mt-6 font-display text-4xl text-ink md:text-6xl">
               The Society in Rwanda
             </h2>
             <p className="mt-5 text-base leading-relaxed text-body-gray md:text-lg">
-              A forming chapter under the newly established IEEE Rwanda
-              Subsection, growing Rwanda&apos;s earth observation community
-              from Kigali.
+              A student-led network growing Rwanda&apos;s earth observation
+              community from Kigali.
             </p>
           </div>
           <div>
@@ -297,7 +296,7 @@ export default function Home() {
 
       {/* Highlights: asymmetric bento — one tall feature + two stacked */}
       <Section>
-        <SectionHeading eyebrow="Highlights" title="Chapter Highlights" />
+        <SectionHeading eyebrow="Highlights" title="Community Highlights" />
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal className="h-full">
             <Link
@@ -391,7 +390,7 @@ export default function Home() {
             <div className="relative max-w-2xl">
               <Kicker dark>Membership</Kicker>
               <h2 className="mt-6 font-display text-4xl text-white md:text-6xl">
-                Join the chapter
+                Join the community
               </h2>
               <p className="mt-5 max-w-xl text-base text-white/75 md:text-lg">
                 Join the global community of remote sensing and earth

@@ -67,7 +67,7 @@ export default function Navbar() {
                 GRSS Rwanda
               </span>
               <span className="block font-mono text-[9px] uppercase tracking-[0.3em] text-white/50">
-                Chapter
+                Student Community
               </span>
             </span>
           </Link>

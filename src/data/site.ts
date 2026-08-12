@@ -1,7 +1,7 @@
 import eventsData from "./events.json";
 import teamData from "./team.json";
-// Central content file for the IEEE GRSS Rwanda Chapter website.
-// Chapter members: update events, team, and contact info here — no need to
+// Central content file for the IEEE GRSS Rwanda website.
+// Student leaders: update events, team, and contact info here — no need to
 // touch the page components.
 
 export type EventItem = {
@@ -23,10 +23,10 @@ export type TeamMember = {
 };
 
 export const site = {
-  name: "IEEE GRSS Rwanda Chapter",
-  // Chapter in formation under the IEEE Rwanda Subsection, Kigali.
-  fullName: "IEEE GRSS Rwanda Chapter",
-  email: "grss.rwanda@ieee.org", // TODO: confirm official chapter email
+  name: "IEEE GRSS Rwanda",
+  // Public-facing name; the About page explains the Joint SBC structure.
+  fullName: "IEEE Geoscience and Remote Sensing Society Rwanda",
+  email: "grss.rwanda@ieee.org", // TODO: confirm official email
   city: "Kigali, Rwanda",
   host: "Carnegie Mellon University Africa, Kigali",
   social: {
@@ -38,6 +38,6 @@ export const site = {
 
 export const events: EventItem[] = eventsData as EventItem[];
 
-// TODO: replace with the actual executive committee once the chapter is
-// formally established and officers are confirmed.
+// TODO: replace with the actual Joint SBC committee once its student leaders
+// are confirmed.
 export const team: TeamMember[] = teamData as TeamMember[];

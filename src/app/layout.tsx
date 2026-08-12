@@ -18,11 +18,11 @@ const robotoMono = Roboto_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "IEEE GRSS Rwanda Chapter",
+    default: "IEEE GRSS Rwanda",
     template: "%s | IEEE GRSS Rwanda",
   },
   description:
-    "The IEEE Geoscience and Remote Sensing Society (GRSS) Rwanda Chapter advances remote sensing, earth observation, and geospatial technology in Rwanda through events, education, and professional networking.",
+    "IEEE GRSS Rwanda is a student-led community advancing remote sensing, earth observation, and geospatial technology in Rwanda.",
 };
 
 export default function RootLayout({

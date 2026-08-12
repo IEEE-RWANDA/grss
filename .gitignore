@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# non-website work (report/poster generation, chapter deliverables, scratch output)
+/bridge/
+/deliverables/
+/output/
+*.py

@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-const chapterLinks = [
-  { href: "/about", label: "About the Chapter" },
+const communityLinks = [
+  { href: "/about", label: "About the Community" },
   { href: "/events", label: "Events" },
-  { href: "/team", label: "Executive Team" },
+  { href: "/team", label: "Student Leadership" },
   { href: "/membership", label: "Membership" },
   { href: "/contact", label: "Contact" },
 ];
@@ -63,10 +63,10 @@ export default function Footer() {
         <div>
           <h3 className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-white/45">
             <span className="h-1.5 w-1.5 bg-grss-red" aria-hidden />
-            Chapter
+            Community
           </h3>
           <ul className="space-y-3 text-sm text-white/70">
-            {chapterLinks.map((l) => (
+            {communityLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="transition-colors hover:text-accent-bright">
                   {l.label}
@@ -135,7 +135,7 @@ export default function Footer() {
           </ul>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white/45">
             <p>
-              © {new Date().getFullYear()} IEEE GRSS Rwanda Chapter. All
+              © {new Date().getFullYear()} IEEE GRSS Rwanda. All
               rights reserved.
             </p>
             <p>IEEE Rwanda Subsection · Region 8</p>

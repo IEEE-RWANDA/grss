@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About the IEEE Geoscience and Remote Sensing Society Rwanda Chapter: our mission, structure, and technical scope.",
+    "About IEEE GRSS Rwanda: our mission, student community, and technical scope.",
 };
 
 const topics = [
@@ -26,7 +26,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Who we are"
-        subtitle="The first chapter under the newly established IEEE Rwanda Subsection, advancing communications engineering from Kigali."
+        subtitle="A student-led community connecting people around remote sensing, earth observation, and geospatial technology in Rwanda."
       />
 
       {/* Mission: sticky left rail, flowing prose right */}
@@ -42,24 +42,24 @@ export default function AboutPage() {
           </div>
           <div className="space-y-6 text-base leading-relaxed text-body-gray md:text-lg">
             <p>
-              The IEEE GRSS Rwanda Chapter promotes the advancement of remote
-              sensing, earth observation, and geospatial science and
-              technology in Rwanda. We serve members through technical
+              IEEE GRSS Rwanda promotes the advancement of remote sensing,
+              earth observation, and geospatial science and technology in
+              Rwanda. We serve members through technical
               activities, professional development, and community outreach,
               and we connect Rwandan engineers, researchers, and students to
               GRSS&apos;s global network of remote sensing professionals.
             </p>
             <p>
-              The chapter is being formed under the newly established{" "}
+              We bring together participating IEEE Student Branches in Rwanda
+              and work with the{" "}
               <strong className="text-ink">IEEE Rwanda Subsection</strong>,
-              joining the Subsection&apos;s growing family of society chapters
-              and building on Rwanda&apos;s momentum in geospatial technology,
+              building on Rwanda&apos;s momentum in geospatial technology,
               from national land-use mapping to drone operations and space
               policy.
             </p>
             <p>
               As Rwanda pursues its vision of becoming a regional ICT hub, the
-              chapter works to ensure local talent has access to world-class
+              community works to ensure local talent has access to world-class
               technical knowledge, mentorship, and opportunities in remote
               sensing and earth observation.
             </p>
@@ -78,9 +78,9 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="text-base leading-relaxed text-body-gray md:text-lg">
-              The chapter operates under the IEEE Rwanda Subsection, the first
-              IEEE geographic unit in Rwanda, launched in Kigali in July 2026
-              within{" "}
+              Formally, we operate as a Joint Student Branch Chapter: a
+              student-led GRSS unit connecting participating IEEE Student
+              Branches in Rwanda within{" "}
               <a
                 href="https://www.ieeer8.org"
                 target="_blank"
@@ -104,10 +104,10 @@ export default function AboutPage() {
             <ul className="mt-10">
               {[
                 "Technical seminars, workshops, and distinguished lecturer talks",
-                "Support for student branches and young professionals",
+                "Collaboration among participating IEEE Student Branches",
                 "Collaboration with industry, academia, and government",
                 "Access to GRSS publications, conferences, and training",
-                "International partnerships through the joint chapter, including joint sessions with chapters worldwide",
+                "International partnerships and joint sessions with GRSS communities worldwide",
               ].map((item, i) => (
                 <li
                   key={item}
@@ -140,7 +140,7 @@ export default function AboutPage() {
             <figcaption className="flex items-center justify-between gap-4 border-b border-rule py-4 font-mono text-[10px] uppercase tracking-[0.25em] text-body-gray">
               <span className="flex items-center gap-3">
                 <span className="h-1.5 w-1.5 bg-grss-red" aria-hidden />
-                Kigali · Home of the chapter
+                Kigali · Home of IEEE GRSS Rwanda
               </span>
               <span className="hidden sm:block">1.9441° S / 30.0619° E</span>
             </figcaption>

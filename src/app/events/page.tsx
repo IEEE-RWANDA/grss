@@ -7,7 +7,7 @@ import { events, type EventItem } from "@/data/site";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Upcoming and past events of the IEEE GRSS Rwanda Chapter: workshops, technical talks, and networking.",
+    "Upcoming and past IEEE GRSS Rwanda activities: workshops, technical talks, and networking.",
 };
 
 /* Timeline entry: mono date rail on the left, node dot, content right. */
